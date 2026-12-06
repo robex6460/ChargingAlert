@@ -15,11 +15,14 @@ public final class Prefs {
     public static boolean voice(Context c) { return sp(c).getBoolean("voice", true); }
     public static boolean home(Context c) { return sp(c).getBoolean("home", false); }
     public static boolean lock(Context c) { return sp(c).getBoolean("lock", false); }
-    /** "hi" = Hindi, "gu" = Gujarati */
+    /** Voice alert language: "hi" = Hindi, "gu" = Gujarati */
     public static String lang(Context c) { return sp(c).getString("lang", "hi"); }
+    /** App text language: "en" = English, "gu" = Gujarati */
+    public static String uiLang(Context c) { return sp(c).getString("ui_lang", "en"); }
 
     public static void setVoice(Context c, boolean v) { sp(c).edit().putBoolean("voice", v).apply(); }
     public static void setHome(Context c, boolean v) { sp(c).edit().putBoolean("home", v).apply(); }
     public static void setLock(Context c, boolean v) { sp(c).edit().putBoolean("lock", v).apply(); }
     public static void setLang(Context c, String v) { sp(c).edit().putString("lang", v).apply(); }
+    public static void setUiLang(Context c, String v) { sp(c).edit().putString("ui_lang", v).apply(); }
 }

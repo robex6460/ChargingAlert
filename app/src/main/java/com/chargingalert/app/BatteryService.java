@@ -86,7 +86,7 @@ public class BatteryService extends Service {
         final boolean lock = Prefs.lock(this);
         if (home || lock) {
             String key = b.mood() + "|" + b.bolt() + "|" + (b.pct / 5) + "|" + home + "|" + lock
-                    + "|" + Prefs.lang(this);
+                    + "|" + Prefs.uiLang(this);
             if (!key.equals(lastKey)) {
                 lastKey = key;
                 try {
@@ -114,8 +114,8 @@ public class BatteryService extends Service {
         return new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat_battery)
                 .setLargeIcon(icon)
-                .setContentTitle("Charging Alert चालू है")
-                .setContentText(b.pct + "% • " + b.statusHi())
+                .setContentTitle(S.t(this, "Charging Alert is running", "Charging Alert ચાલુ છે"))
+                .setContentText(b.pct + "% • " + S.status(this, b))
                 .setContentIntent(pi)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)

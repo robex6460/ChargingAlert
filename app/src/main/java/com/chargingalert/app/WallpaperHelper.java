@@ -68,16 +68,8 @@ public final class WallpaperHelper {
         p.setTypeface(Typeface.DEFAULT);
         p.setTextSize(r * 0.20f);
         p.setColor(0xCCFFFFFF);
-        c.drawText(label(ctx, b), w / 2f, cy + r * 1.65f + r * 0.30f, p);
+        c.drawText(S.wallpaperLabel(ctx, b), w / 2f, cy + r * 1.65f + r * 0.30f, p);
         return bmp;
-    }
-
-    private static String label(Context ctx, BatteryInfo b) {
-        boolean gu = "gu".equals(Prefs.lang(ctx));
-        if (b.full) return gu ? "બેટરી ફુલ" : "बैटरी फुल";
-        if (b.pct <= Prefs.LOW_LEVEL) return gu ? "બેટરી લો" : "बैटरी लो";
-        if (b.plugged) return gu ? "ચાર્જ થઈ રહ્યું છે" : "चार्ज हो रहा है";
-        return gu ? "બેટરી બરાબર છે" : "बैटरी ठीक है";
     }
 
     public static synchronized void apply(Context ctx, BatteryInfo b, boolean home, boolean lock) {

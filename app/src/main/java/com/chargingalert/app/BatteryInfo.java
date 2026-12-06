@@ -36,10 +36,4 @@ public final class BatteryInfo {
     public boolean bolt() {
         return plugged && !full;
     }
-
-    public String statusHi() {
-        if (full) return "बैटरी फुल";
-        if (pct <= Prefs.LOW_LEVEL) return plugged ? "बैटरी लो • चार्ज हो रहा है" : "बैटरी लो";
-        return plugged ? "चार्ज हो रहा है" : "बैटरी ठीक है";
-    }
 }
